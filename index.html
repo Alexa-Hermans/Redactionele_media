@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Mijn Website</title>
+
+    <!-- Fonts -->
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Slabo+27px&display=swap');
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Mijn Website</div>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+</div>
+
+<!-- SLIDE MENU -->
+<div class="menu" id="menu">
+    <a href="index.html">Home 🏠︎</a>
+    <a href="pagina1.html">Vibecoding</a>
+    <a href="pagina2.html">AI & social media</a>
+    <a href="pagina3.html">Dario Amodei</a>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- CONTENT -->
+<div class="container">
+    <div class="content">
+        <h1>Welkom</h1>
+        <p>Klik op een van de interessante artikels!</p>
+
+        <div class="buttons">
+
+            <a href="pagina1.html" class="card">
+                <img src="foto's/Schermafbeelding 2026-04-16 171104.png" alt="Pagina 1">
+                <h3>Vibecoding: zo maak je in enkele minuten je eigen games, websites en apps met AI</h3>
+            </a>
+
+            <a href="pagina2.html" class="card">
+                <img src="foto's/Schermafbeelding 2026-04-16 171120.png" alt="Pagina 2">
+                <h3>Leidt AI-slop tot de dood van sociale media?</h3>
+            </a>
+
+            <a href="pagina3.html" class="card">
+                <img src="foto's/Schermafbeelding 2026-04-16 171137.png" alt="Pagina 3">
+                <h3>Was het verzet van Dario Amodei tegen minister Hegseth het “Ik ben Spartacus!” moment van Silicon Valley?</h3>
+            </a>
+
+        </div>
+    </div>
+</div>
+<!-- SCRIPTS -->
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+
+/* Fade animatie alleen op cards */
+document.querySelectorAll(".card").forEach(link => {
+    link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const url = this.href;
+
+        document.body.classList.add("fade-out");
+
+        setTimeout(() => {
+            window.location.href = url;
+        }, 300);
+    });
+});
+
+/* Sluit menu als je op een link klikt */
+document.querySelectorAll(".menu a").forEach(link => {
+    link.addEventListener("click", () => {
+        toggleMenu();
+    });
+});
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9fafb;
+}
+
+/* Layout */
+.container {
+    display: right;
+    min-height: 100vh;
+}
+
+/* Content */
+.content {
+      max-width: 1200px;
+    margin: auto;
+    gap: 1.5rem;
+    font-family: noto serif, serif;
+    
+
+}
+
+
+/* Titel */
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    font-family: noto serif, serif;
+}
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.card {
+    flex: 1;
+    max-width: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: white;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+
+    transition: all 0.3s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Titel */
+.card h3 {
+    padding: 20px;
+    font-size: 20px;
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+body.fade-out {
+    opacity: 0;
+}
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #3498db;
+    color: white;
+    font-size: 20px;
+}
+
+/* Hamburger */
+.menu-icon {
+    cursor: pointer;
+    font-size: 24px;
+}
+
+/* Slide menu van rechts */
+.menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 100vh;
+    background: white;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+
+    padding-top: 80px;
+    z-index: 1001;
+}
+
+/* Actief (zichtbaar) */
+.menu.active {
+    transform: translateX(0);
+}
+
+/* Links */
+.menu a {
+    display: block;
+    padding: 20px;
+    font-size: 18px;
+    text-decoration: none;
+    color: #333;
+    font-family: noto serif, serif;
+}
+
+.menu a:hover {
+    background: #f4f4f4;
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.4);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 1000;
+
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+.terug { 
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.h2 {
+   font-size: 24px;
+    margin-bottom: 10px;
+    font-family: noto serif, serif;
+}
+
+/* Voorlees knop rechtsboven */
+.read-btn {
+    position: fixed;
+    top: 80px; /* onder je navbar */
+    right: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    cursor: pointer;
+
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* Icoon */
+.mic-icon {
+    font-size: 20px;
+}
+
+/* Hover effect */
+.read-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    font-family: noto serif, serif;
+}
+/* Home knop links vast */
+.home-btn {
+    position: fixed;
+    top: 80px;      /* afstand van boven */
+    left: 20px;      /* links van scherm */
+
+    background: #3498db;
+    color: white;
+    padding: 12px 18px;
+
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.home-btn:hover {
+    background: #2980b9;
+    transform: scale(1.05);
+}
+
+/* Solid border */
+hr.solid {
+  border-top: 3px solid #bbb;
+}
+
+.h3 {
+   font-size: 20px;
+    margin-bottom: 10px;
+    font-family: noto serif, serif;
+}
+.h4 {
+      max-width: 1200px;
+    margin: auto;
+    gap: 1.5rem;
+    font-family: noto serif, serif;
+    font-weight: lighter;
+    border-style: solid;
+
+}
+
+/* Deel knop onder luister knop */
+.share-btn {
+    position: fixed;
+    top: 150px;  /* iets onder de read-btn */
+    right: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    cursor: pointer;
+
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+/* Hover */
+.share-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.text {
+    max-width: 1200px;
+    margin: auto;
+    gap: 1.5rem;
+     max-width: 700px;   /* smaller maken */
+    margin: 80px auto;  /* mooi gecentreerd */
+    font-family: noto serif, serif;
+}
+
+.header {
+    text-align: center; /* zorgt dat afbeelding mooi gecentreerd staat */
+}
+
+.header img {
+    width: 40%;        /* 👈 maakt afbeelding kleiner */
+    height: auto;      /* 👈 behoudt verhoudingen */
+    border-radius: 10px;
+}
